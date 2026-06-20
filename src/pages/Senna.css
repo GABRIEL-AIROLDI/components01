@@ -1,0 +1,150 @@
+/* ─── Senna.css — Williams Racing ─── */
+
+.senna-container {
+  --williams-navy: #003087;
+  --williams-cyan: #00A0DE;
+  --williams-light: #f0f8ff;
+  --lateral: #001a40;
+  --carbon: #0d1a2e;
+  --muted: #7a9ab5;
+
+  min-height: 100vh;
+  background-color: #000d1f;
+  background-image: linear-gradient(to bottom, #000d1f 0%, #001a40 60%, #003087 100%);
+  color: var(--williams-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  position: relative;
+}
+
+.senna-container::before,
+.senna-container::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: clamp(16px, 3.5vw, 52px);
+  background: var(--lateral);
+  z-index: 0;
+}
+.senna-container::before {
+  left: 0;
+  border-right: 4px solid var(--williams-cyan);
+}
+.senna-container::after {
+  right: 0;
+  border-left: 4px solid var(--williams-cyan);
+}
+
+.senna-header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  width: 100%;
+  max-width: 900px;
+  padding: 48px 24px 28px;
+  margin-bottom: 40px;
+  border-bottom: 3px solid var(--williams-cyan);
+}
+
+.senna-team {
+  display: inline-block;
+  background: var(--williams-cyan);
+  color: #000d1f;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  padding: 4px 14px;
+  border-radius: 2px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.senna-title {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 900;
+  letter-spacing: 0.2rem;
+  margin: 0 0 12px;
+  color: #ffffff;
+  text-transform: uppercase;
+  text-shadow: 0 0 30px rgba(0, 160, 222, 0.5);
+}
+
+.senna-subtitle {
+  font-size: 1.1rem;
+  color: var(--williams-cyan);
+  font-style: italic;
+  max-width: 640px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+.senna-gallery {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.5rem;
+  width: 100%;
+  max-width: 900px;
+  padding: 0 24px 60px;
+}
+
+.senna-card {
+  background-color: var(--carbon);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(0, 160, 222, 0.15);
+}
+
+.senna-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0, 160, 222, 0.2);
+}
+
+.senna-image-wrapper {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #050e1a;
+}
+
+.senna-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  filter: contrast(110%) saturate(90%);
+  transition: filter 0.5s ease, transform 0.5s ease;
+  display: block;
+}
+
+.senna-card:hover .senna-img {
+  filter: contrast(115%) saturate(115%);
+  transform: scale(1.05);
+}
+
+.senna-card-content {
+  padding: 1.5rem;
+  border-top: 2px solid var(--williams-cyan);
+}
+
+.senna-card-content h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
+}
+
+.senna-card-content p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}

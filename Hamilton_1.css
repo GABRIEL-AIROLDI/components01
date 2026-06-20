@@ -1,0 +1,152 @@
+/* ─── Hamilton.css — Scuderia Ferrari ─── */
+
+.hamilton-container {
+  --ferrari-red: #DC0000;
+  --ferrari-yellow: #FFD700;
+  --ferrari-dark: #1a0000;
+  --lateral: #2a0000;
+  --carbon: #1e0000;
+  --text-light: #f5f5f5;
+  --muted: #997766;
+
+  min-height: 100vh;
+  background-color: #1a0000;
+  background-image: linear-gradient(to bottom, #1a0000 0%, #3a0000 50%, #6b0000 100%);
+  color: var(--text-light);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 0;
+  position: relative;
+}
+
+.hamilton-container::before,
+.hamilton-container::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  width: clamp(16px, 3.5vw, 52px);
+  background: var(--lateral);
+  z-index: 0;
+}
+.hamilton-container::before {
+  left: 0;
+  border-right: 4px solid var(--ferrari-yellow);
+}
+.hamilton-container::after {
+  right: 0;
+  border-left: 4px solid var(--ferrari-yellow);
+}
+
+.hamilton-header {
+  position: relative;
+  z-index: 1;
+  text-align: center;
+  width: 100%;
+  max-width: 900px;
+  padding: 48px 24px 28px;
+  margin-bottom: 40px;
+  border-bottom: 3px solid var(--ferrari-yellow);
+}
+
+.hamilton-team {
+  display: inline-block;
+  background: var(--ferrari-yellow);
+  color: #1a0000;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  padding: 4px 14px;
+  border-radius: 2px;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.hamilton-title {
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  font-weight: 900;
+  letter-spacing: 0.2rem;
+  margin: 0 0 12px;
+  color: #ffffff;
+  text-transform: uppercase;
+  text-shadow: 0 0 30px rgba(220, 0, 0, 0.6);
+}
+
+.hamilton-subtitle {
+  font-size: 1.1rem;
+  color: var(--ferrari-yellow);
+  font-style: italic;
+  max-width: 620px;
+  margin: 0 auto;
+  line-height: 1.6;
+  opacity: 0.9;
+}
+
+.hamilton-gallery {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.5rem;
+  width: 100%;
+  max-width: 900px;
+  padding: 0 24px 60px;
+}
+
+.hamilton-card {
+  background-color: var(--carbon);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  border: 1px solid rgba(255, 215, 0, 0.12);
+}
+
+.hamilton-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(255, 215, 0, 0.15);
+}
+
+.hamilton-image-wrapper {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: #100000;
+}
+
+.hamilton-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  filter: contrast(110%) saturate(110%);
+  transition: filter 0.5s ease, transform 0.5s ease;
+  display: block;
+}
+
+.hamilton-card:hover .hamilton-img {
+  filter: contrast(115%) saturate(125%);
+  transform: scale(1.05);
+}
+
+.hamilton-card-content {
+  padding: 1.5rem;
+  border-top: 2px solid var(--ferrari-yellow);
+}
+
+.hamilton-card-content h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: #ffffff;
+  text-transform: uppercase;
+  letter-spacing: 0.05rem;
+}
+
+.hamilton-card-content p {
+  margin: 0;
+  color: var(--muted);
+  font-size: 1rem;
+  line-height: 1.5;
+}
